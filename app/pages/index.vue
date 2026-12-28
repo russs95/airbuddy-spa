@@ -4,12 +4,9 @@ definePageMeta({ layout: 'landing' })
 // ─── Language switcher ────────────────────────────────────────────────────────
 // UI-only; migrate to useI18n().t() later by replacing copy.value.x with t('x')
 // and moving the objects below into locale JSON files.
-const lang = ref<'en' | 'id'>('en')
+const lang = useSiteLang()
 
 const en = {
-  nav: {
-    signUp: 'Sign Up',
-  },
   hero: {
     headline: 'Open Source Air Quality Monitoring',
     title: 'Know thy air.',
@@ -69,7 +66,7 @@ const en = {
         icon: 'i-lucide-puzzle',
         title: 'Fully Hackable',
         description:
-          'Open firmware on RP2040/Pico. Add sensors, change intervals, integrate your own backend — it\'s all yours.',
+          'Open firmware on the XIAO ESP32-S3. Add sensors, change intervals, integrate your own backend — it\'s all yours.',
       },
     ],
   },
@@ -81,7 +78,7 @@ const en = {
         number: '01',
         title: 'Build the device',
         description:
-          'Follow our open hardware guide. Solder a few components onto a Raspberry Pi Pico, flash the MicroPython firmware, and you\'re ready.',
+          'Follow our open hardware guide. Solder a few components onto a Seeed XIAO ESP32-S3, flash the MicroPython firmware, and you\'re ready.',
       },
       {
         number: '02',
@@ -175,21 +172,9 @@ const en = {
     ctaBuild: 'Build Your Own',
     ctaDashboard: 'Open the Dashboard',
   },
-  footer: {
-    tagline: 'Know Thy Air',
-    links: [
-      { label: 'Dashboard', to: '/dashboard' },
-      { label: 'GitHub', to: 'https://github.com/russs95/airbuddy-spa', target: '_blank' },
-    ],
-    legal: 'Open source. Built with ❤️ for clean air.',
-    hosting: { before: 'Hosting provided by ', after: '\'s servers in Indonesia' },
-  },
 }
 
 const id = {
-  nav: {
-    signUp: 'Daftar',
-  },
   hero: {
     headline: 'Pemantauan Kualitas Udara Open Source',
     title: 'Kenali udaramu.',
@@ -249,7 +234,7 @@ const id = {
         icon: 'i-lucide-puzzle',
         title: 'Sepenuhnya Hackable',
         description:
-          'Firmware open source di RP2040/Pico. Tambahkan sensor, ubah interval, integrasikan backend Anda sendiri.',
+          'Firmware open source di XIAO ESP32-S3. Tambahkan sensor, ubah interval, integrasikan backend Anda sendiri.',
       },
     ],
   },
@@ -261,7 +246,7 @@ const id = {
         number: '01',
         title: 'Bangun perangkat',
         description:
-          'Ikuti panduan hardware open kami. Solder beberapa komponen ke Raspberry Pi Pico, flash firmware MicroPython, dan Anda siap.',
+          'Ikuti panduan hardware open kami. Solder beberapa komponen ke Seeed XIAO ESP32-S3, flash firmware MicroPython, dan Anda siap.',
       },
       {
         number: '02',
@@ -354,179 +339,14 @@ const id = {
     ctaBuild: 'Buat Sendiri',
     ctaDashboard: 'Buka Dasbor',
   },
-  footer: {
-    tagline: 'Know Thy Air',
-    links: [
-      { label: 'Dasbor', to: '/dashboard' },
-      { label: 'GitHub', to: 'https://github.com/russs95/airbuddy-spa', target: '_blank' },
-    ],
-    legal: 'Open source. Dibangun dengan ❤️ untuk udara bersih.',
-    hosting: { before: 'Hosting disediakan oleh server ', after: ' di Indonesia' },
-  },
 }
 
 const copy = computed(() => lang.value === 'id' ? id : en)
-
-// ─── Auth state ────────────────────────────────────────────────────────────────
-const { data: me } = await useFetch('/api/me', { credentials: 'include' })
-
-
-// ─── Color mode ───────────────────────────────────────────────────────────────
-const colorMode = useColorMode()
-const isDark = computed(() => colorMode.value === 'dark')
-// Logged in → go to the dashboard; otherwise run the Buwana login flow and
-// land on the dashboard afterwards.
-function onLoginClick() {
-  if (me.value?.ok) return navigateTo('/dashboard')
-  window.location.href =
-    `/api/auth/login?mode=${encodeURIComponent(colorMode.value || 'light')}&return_to=${encodeURIComponent('/dashboard')}`
-}
-
-function toggleDark() {
-  colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
-}
 </script>
 
 <template>
 <div class="lp-landing-page">
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <!-- HEADER                                                                  -->
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <UHeader :to="'/'" :title="'AirBuddy'" toggle-side="left" :ui="{ content: 'ab-header-panel lp:lg:flex', overlay: 'lp:lg:block' }">
-    <template #title>
-      <img v-if="isDark" src="/svgs/airbuddy-logo-dark.svg" alt="AirBuddy" class="lp:hidden lp:sm:block lp:h-8 lp:w-auto" />
-      <img v-else src="/svgs/airbuddy-logo-light.svg" alt="AirBuddy" class="lp:hidden lp:sm:block lp:h-8 lp:w-auto" />
-      <img src="/svgs/ab-icon.svg" alt="AirBuddy" class="lp:block lp:sm:hidden lp:h-8 lp:w-8" />
-    </template>
-
-    <!-- Right slot -->
-    <template #right>
-      <div class="lp:flex lp:items-center lp:gap-2">
-        <!-- Language toggle -->
-        <div class="lp:flex lp:rounded-lg lp:border lp:border-gray-200 lp:dark:border-gray-700 lp:overflow-hidden">
-          <UButton
-            :variant="lang === 'en' ? 'solid' : 'ghost'"
-            color="primary"
-            size="xs"
-            @click="lang = 'en'"
-          >EN</UButton>
-          <UButton
-            :variant="lang === 'id' ? 'solid' : 'ghost'"
-            color="primary"
-            size="xs"
-            @click="lang = 'id'"
-          >ID</UButton>
-        </div>
-
-        <!-- Dark mode toggle -->
-        <UButton
-          :icon="isDark ? 'i-lucide-moon' : 'i-lucide-sun'"
-          color="neutral"
-          variant="ghost"
-          size="sm"
-          @click="toggleDark"
-        />
-
-        <!-- Login button -->
-        <UButton
-          color="neutral"
-          variant="outline"
-          size="sm"
-          icon="i-lucide-log-in"
-          class="lp:cursor-pointer"
-          @click="onLoginClick"
-        >
-          {{ me?.ok ? 'Dashboard' : 'Login' }}
-        </UButton>
-
-        <!-- Sign Up CTA -->
-        <UButton
-          to="https://buwana.ecobricks.org/en/signup-1.php?app=airb_ca090536efc8"
-          target="_blank"
-          color="primary"
-          variant="solid"
-          size="sm"
-          icon="i-lucide-user-plus"
-          class="lp:hidden lp:sm:flex"
-        >
-          {{ copy.nav.signUp }}
-        </UButton>
-      </div>
-    </template>
-
-    <!-- Explicit hamburger toggle (all screen sizes) -->
-    <template #toggle="{ open, toggle: toggleMenu }">
-      <UButton
-        :icon="open ? 'i-lucide-x' : 'i-lucide-menu'"
-        color="neutral"
-        variant="ghost"
-        size="sm"
-        class="lp:flex"
-        aria-label="Open menu"
-        @click="toggleMenu"
-      />
-    </template>
-
-    <!-- Hamburger panel — UHeader hides it at lg+ by default; re-enabled via :ui above -->
-    <template #body>
-      <nav class="lp:flex lp:flex-col lp:gap-1 lp:p-4">
-        <!-- Navigation -->
-        <p class="lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:text-gray-400 lp:dark:text-gray-500 lp:px-3 lp:pb-2 lp:pt-1">
-          Navigation
-        </p>
-        <NuxtLink to="/"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-home" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
-          Home
-        </NuxtLink>
-        <NuxtLink to="/dashboard"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-layout-dashboard" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
-          Dashboard
-        </NuxtLink>
-
-        <!-- Project Docs -->
-        <p class="lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:text-gray-400 lp:dark:text-gray-500 lp:px-3 lp:pb-2 lp:pt-3">
-          Project Docs
-        </p>
-        <a href="https://github.com/russs95/airbuddy_v2" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-info" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
-          About the Project
-        </a>
-        <a href="https://github.com/russs95/airbuddy_v2/wiki/components" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-package" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
-          What You Need
-        </a>
-        <a href="https://github.com/russs95/airbuddy_v2/wiki/AirBuddy-First%E2%80%90Time-Setup-Guide" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-book-open" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
-          First Time Setup
-        </a>
-        <a href="https://github.com/russs95/airbuddy_v2/wiki/Pico-Wiring" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-cable" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
-          Pico Wiring Guide
-        </a>
-        <a href="https://github.com/russs95/airbuddy_v2/wiki/AirBuddy-First%E2%80%90Time-Setup-Guide#esp32-wiring-guide" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-circuit-board" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
-          ESP32 Wiring Guide
-        </a>
-        <a href="https://air2.earthen.io/example" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-activity" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
-          AirBuddy Live Example
-        </a>
-        <a href="https://github.com/russs95/airbuddy_v2/wiki/air.Earthen.io-API" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
-          <UIcon name="i-lucide-server" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
-          API GitHub Repo
-        </a>
-      </nav>
-    </template>
-  </UHeader>
+  <SiteHeader v-model:lang="lang" />
 
   <!-- ═══════════════════════════════════════════════════════════════════════ -->
   <!-- HERO                                                                    -->
@@ -555,11 +375,10 @@ function toggleDark() {
       <!-- CTA buttons -->
       <div class="lp:flex lp:flex-wrap lp:justify-center lp:gap-4 lp:mb-12">
         <UButton
-          to="https://github.com/russs95/airbuddy_v2"
-          target="_blank"
+          to="/build"
           color="primary"
           size="xl"
-          icon="i-lucide-github"
+          icon="i-lucide-hammer"
         >
           {{ copy.hero.ctaBuild }}
         </UButton>
@@ -637,8 +456,7 @@ function toggleDark() {
           {{ copy.howItWorks.steps[0].description }}
         </p>
         <UButton
-          to="https://github.com/russs95/airbuddy_v2"
-          target="_blank"
+          to="/build"
           color="primary"
           variant="solid"
           size="sm"
@@ -787,7 +605,7 @@ function toggleDark() {
     :title="copy.openSource.title"
     :description="copy.openSource.description"
     icon="i-lucide-github"
-    :links="[{ label: copy.openSource.cta, to: 'https://github.com/russs95/airbuddy-spa', target: '_blank', color: 'neutral', variant: 'solid', icon: 'i-lucide-github', size: 'lg' }]"
+    :links="[{ label: copy.openSource.cta, to: 'https://github.com/h2h-project/turtleOS', target: '_blank', color: 'neutral', variant: 'solid', icon: 'i-lucide-github', size: 'lg' }]"
   />
 
   <UPageSection :headline="copy.vision.headline" :title="copy.vision.title" icon="i-lucide-heart-handshake">
@@ -801,88 +619,17 @@ function toggleDark() {
     :title="copy.finalCta.title"
     :description="copy.finalCta.description"
     :links="[
-      { label: copy.finalCta.ctaBuild, to: 'https://github.com/russs95/airbuddy_v2', target: '_blank', color: 'primary', size: 'xl', icon: 'i-lucide-hammer' },
+      { label: copy.finalCta.ctaBuild, to: '/build', color: 'primary', size: 'xl', icon: 'i-lucide-hammer' },
       { label: copy.finalCta.ctaDashboard, to: '/dashboard', color: 'neutral', variant: 'outline', size: 'xl', icon: 'i-lucide-layout-dashboard' },
     ]"
   />
   -->
 
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <!-- FOOTER                                                                  -->
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <UFooter>
-    <template #left>
-      <div class="lp:flex lp:items-center lp:gap-3">
-        <img v-if="isDark" src="/svgs/airbuddy-logo-dark.svg" alt="AirBuddy" class="lp:h-6 lp:w-auto" />
-        <img v-else src="/svgs/airbuddy-logo-light.svg" alt="AirBuddy" class="lp:h-6 lp:w-auto" />
-        <span class="lp:text-sm lp:text-gray-500 lp:dark:text-gray-400">
-          {{ copy.footer.tagline }}
-        </span>
-      </div>
-    </template>
-
-    <template #default>
-      <nav class="lp:flex lp:items-center lp:gap-4">
-        <NuxtLink
-          v-for="link in copy.footer.links"
-          :key="link.label"
-          :to="link.to"
-          :target="link.target"
-          class="lp:text-sm lp:text-gray-500 lp:dark:text-gray-400 lp:hover:text-cyan-400 lp:transition-colors"
-        >
-          {{ link.label }}
-        </NuxtLink>
-      </nav>
-    </template>
-
-    <template #right>
-      <div class="lp:text-xs lp:text-gray-400 lp:dark:text-gray-500 lp:text-center lp:lg:text-right">
-        <p>{{ copy.footer.legal }}</p>
-        <p>
-          {{ copy.footer.hosting.before }}<a
-            href="https://www.dewaweb.com"
-            target="_blank"
-            rel="noopener"
-            class="lp:underline lp:hover:text-cyan-400 lp:transition-colors"
-          >DewaWeb</a>{{ copy.footer.hosting.after }}
-        </p>
-      </div>
-    </template>
-  </UFooter>
+  <SiteFooter :lang="lang" />
 </div>
 </template>
 
 <style>
-/* ─── Header menu panel width ───────────────────────────────────────────── */
-/* Full-width on mobile, sidebar-style on tablet/desktop */
-.ab-header-panel {
-  width: 100% !important;
-  max-width: 100% !important;
-}
-@media (min-width: 769px) {
-  .ab-header-panel {
-    width: 25vw !important;
-    min-width: 260px !important;
-    max-width: 480px !important;
-  }
-  /* The page header stays visible beside the sidebar, so don't repeat its
-     buttons here — they overlap the logo at this width */
-  .ab-header-panel [data-slot="right"] {
-    display: none !important;
-  }
-}
-
-/* ─── Landing page font foundation ─────────────────────────────────────── */
-/* Wrapping div .lp-landing-page scopes these rules to this page only       */
-.lp-landing-page {
-  font-family: 'Mulish', system-ui, sans-serif;
-}
-.lp-landing-page h1,
-.lp-landing-page h2,
-.lp-landing-page h3 {
-  font-family: 'Arvo', Georgia, serif;
-}
-
 /* ─── Hero fold ─────────────────────────────────────────────────────────── */
 .lp-hero {
   position: relative;

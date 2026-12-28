@@ -38,7 +38,7 @@
 
           <div class="brandLinks">
             <a class="repoLink" href="https://github.com/russs95/airbuddy-online" target="_blank" rel="noopener noreferrer">AB-online ↗</a>
-            <a class="repoLink" href="https://github.com/russs95/airbuddy_v2" target="_blank" rel="noopener noreferrer">AB 2.0 ↗</a>
+            <a class="repoLink" href="https://github.com/h2h-project/turtleOS" target="_blank" rel="noopener noreferrer">turtleOS ↗</a>
             <a class="repoLink" href="https://github.com/russs95/airbuddy-spa" target="_blank" rel="noopener noreferrer">AB SPA ↗</a>
           </div>
         </div>

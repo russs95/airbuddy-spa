@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FirmwareUpdateModal from '~/components/dashboard/FirmwareUpdateModal.vue'
+import { INSTALL_COMMAND } from '~/lib/projectLinks'
 
 const {
   deviceModalOpen, activeDevice, deviceKeyValue, deviceKeyError, deviceKeyMessage,
@@ -19,7 +20,7 @@ const open = computed({
 
 const configureSectionOpen = ref(false)
 
-const installCommand = 'bash <(curl -fsSL https://raw.githubusercontent.com/h2h-project/turtleOS/main/scripts/install_airOS.sh)'
+const installCommand = INSTALL_COMMAND
 const installCommandCopied = ref(false)
 async function copyInstallCommand() {
   await navigator.clipboard.writeText(installCommand)

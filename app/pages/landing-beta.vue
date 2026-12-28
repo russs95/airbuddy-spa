@@ -72,7 +72,7 @@ const en = {
         icon: 'i-lucide-puzzle',
         title: 'Fully Hackable',
         description:
-          'Open firmware on RP2040/Pico. Add sensors, change intervals, integrate your own backend — it\'s all yours.',
+          'Open firmware on the XIAO ESP32-S3. Add sensors, change intervals, integrate your own backend — it\'s all yours.',
       },
     ],
   },
@@ -84,7 +84,7 @@ const en = {
         number: '01',
         title: 'Build the device',
         description:
-          'Follow our open hardware guide. Solder a few components onto a Raspberry Pi Pico, flash the MicroPython firmware, and you\'re ready.',
+          'Follow our open hardware guide. Solder a few components onto a Seeed XIAO ESP32-S3, flash the MicroPython firmware, and you\'re ready.',
       },
       {
         number: '02',
@@ -182,7 +182,7 @@ const en = {
     tagline: 'Home-first air intelligence. Open source, always.',
     links: [
       { label: 'Dashboard', to: '/' },
-      { label: 'GitHub', to: 'https://github.com/russs95/airbuddy-spa', target: '_blank' },
+      { label: 'GitHub', to: 'https://github.com/h2h-project/turtleOS', target: '_blank' },
     ],
     legal: 'Open source. Built with ❤️ for clean air.',
   },
@@ -254,7 +254,7 @@ const id = {
         icon: 'i-lucide-puzzle',
         title: 'Sepenuhnya Hackable',
         description:
-          'Firmware open source di RP2040/Pico. Tambahkan sensor, ubah interval, integrasikan backend Anda sendiri.',
+          'Firmware open source di XIAO ESP32-S3. Tambahkan sensor, ubah interval, integrasikan backend Anda sendiri.',
       },
     ],
   },
@@ -266,7 +266,7 @@ const id = {
         number: '01',
         title: 'Bangun perangkat',
         description:
-          'Ikuti panduan hardware open kami. Solder beberapa komponen ke Raspberry Pi Pico, flash firmware MicroPython, dan Anda siap.',
+          'Ikuti panduan hardware open kami. Solder beberapa komponen ke Seeed XIAO ESP32-S3, flash firmware MicroPython, dan Anda siap.',
       },
       {
         number: '02',
@@ -363,7 +363,7 @@ const id = {
     tagline: 'Kecerdasan udara untuk rumah. Open source, selalu.',
     links: [
       { label: 'Dasbor', to: '/' },
-      { label: 'GitHub', to: 'https://github.com/russs95/airbuddy-spa', target: '_blank' },
+      { label: 'GitHub', to: 'https://github.com/h2h-project/turtleOS', target: '_blank' },
     ],
     legal: 'Open source. Dibangun dengan ❤️ untuk udara bersih.',
   },
@@ -445,8 +445,7 @@ function toggleDark() {
 
         <!-- GitHub CTA -->
         <UButton
-          to="https://github.com/russs95/airbuddy_v2"
-          target="_blank"
+          to="/build"
           color="primary"
           variant="solid"
           size="sm"
@@ -477,7 +476,7 @@ function toggleDark() {
         <p class="lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:text-gray-400 dark:lp:text-gray-500 lp:px-3 lp:pb-2 lp:pt-1">
           Project Links
         </p>
-        <a href="https://github.com/russs95/airbuddy_v2" target="_blank"
+        <a href="https://github.com/h2h-project/turtleOS" target="_blank"
           class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-cpu" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
           Firmware Repo
@@ -502,12 +501,12 @@ function toggleDark() {
           <UIcon name="i-lucide-user-plus" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
           AB Account Registration
         </a>
-        <a href="https://github.com/russs95/airbuddy_v2/wiki/Pico-Wiring" target="_blank"
+        <a href="https://github.com/h2h-project/turtleOS/blob/main/wiring_guide.md" target="_blank"
           class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-cable" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
           Wiring Wiki
         </a>
-        <a href="https://github.com/russs95/airbuddy_v2/wiki/AirBuddy-First%E2%80%90Time-Setup-Guide" target="_blank"
+        <a href="/build"
           class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-book-open" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
           First Time Setup
@@ -543,8 +542,7 @@ function toggleDark() {
       <!-- CTA buttons -->
       <div class="lp:flex lp:flex-wrap lp:justify-center lp:gap-4 lp:mb-12">
         <UButton
-          to="https://github.com/russs95/airbuddy_v2"
-          target="_blank"
+          to="/build"
           color="primary"
           size="xl"
           icon="i-lucide-hammer"
@@ -625,8 +623,7 @@ function toggleDark() {
           {{ copy.howItWorks.steps[0].description }}
         </p>
         <UButton
-          to="https://github.com/russs95/airbuddy_v2"
-          target="_blank"
+          to="/build"
           color="primary"
           variant="solid"
           size="sm"
@@ -789,7 +786,7 @@ function toggleDark() {
     :title="copy.finalCta.title"
     :description="copy.finalCta.description"
     :links="[
-      { label: copy.finalCta.ctaBuild, to: 'https://github.com/russs95/airbuddy_v2', target: '_blank', color: 'primary', size: 'xl', icon: 'i-lucide-hammer' },
+      { label: copy.finalCta.ctaBuild, to: '/build', color: 'primary', size: 'xl', icon: 'i-lucide-hammer' },
       { label: copy.finalCta.ctaDashboard, to: '/', color: 'neutral', variant: 'outline', size: 'xl', icon: 'i-lucide-layout-dashboard' },
     ]"
   />
