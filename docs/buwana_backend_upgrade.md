@@ -149,7 +149,7 @@ req.session.user = {
 
 ## 5. `buwana_ref_cache_tb` — Add new columns (if you cache Buwana data in the DB)
 
-If you store Buwana profile data in `buwana_ref_cache_tb`, add columns for the new fields.
+If you store Buwana profile data in `buwana_ref_cache_tb`, add columns for the new fields please.
 Without this, a cached row will be missing the new fields even after the user re-logs in
 (depending on your cache-invalidation logic)..
 
