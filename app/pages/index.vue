@@ -8,9 +8,6 @@ const lang = ref<'en' | 'id'>('en')
 
 const en = {
   nav: {
-    features: 'Features',
-    howItWorks: 'How It Works',
-    openSource: 'Open Source',
     signUp: 'Sign Up',
   },
   hero: {
@@ -179,20 +176,18 @@ const en = {
     ctaDashboard: 'Open the Dashboard',
   },
   footer: {
-    tagline: 'Home-first air intelligence. Open source, always.',
+    tagline: 'Know Thy Air',
     links: [
       { label: 'Dashboard', to: '/dashboard' },
       { label: 'GitHub', to: 'https://github.com/russs95/airbuddy-spa', target: '_blank' },
     ],
     legal: 'Open source. Built with ❤️ for clean air.',
+    hosting: { before: 'Hosting provided by ', after: '\'s servers in Indonesia' },
   },
 }
 
 const id = {
   nav: {
-    features: 'Fitur',
-    howItWorks: 'Cara Kerja',
-    openSource: 'Open Source',
     signUp: 'Daftar',
   },
   hero: {
@@ -360,12 +355,13 @@ const id = {
     ctaDashboard: 'Buka Dasbor',
   },
   footer: {
-    tagline: 'Kecerdasan udara untuk rumah. Open source, selalu.',
+    tagline: 'Know Thy Air',
     links: [
       { label: 'Dasbor', to: '/dashboard' },
       { label: 'GitHub', to: 'https://github.com/russs95/airbuddy-spa', target: '_blank' },
     ],
     legal: 'Open source. Dibangun dengan ❤️ untuk udara bersih.',
+    hosting: { before: 'Hosting disediakan oleh server ', after: ' di Indonesia' },
   },
 }
 
@@ -396,33 +392,18 @@ function toggleDark() {
   <!-- ═══════════════════════════════════════════════════════════════════════ -->
   <!-- HEADER                                                                  -->
   <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <UHeader :to="'/'" :title="'AirBuddy'" toggle-side="left" :ui="{ content: 'ab-header-panel' }">
+  <UHeader :to="'/'" :title="'AirBuddy'" toggle-side="left" :ui="{ content: 'ab-header-panel lp:lg:flex', overlay: 'lp:lg:block' }">
     <template #title>
       <img v-if="isDark" src="/svgs/airbuddy-logo-dark.svg" alt="AirBuddy" class="lp:hidden lp:sm:block lp:h-8 lp:w-auto" />
       <img v-else src="/svgs/airbuddy-logo-light.svg" alt="AirBuddy" class="lp:hidden lp:sm:block lp:h-8 lp:w-auto" />
       <img src="/svgs/ab-icon.svg" alt="AirBuddy" class="lp:block lp:sm:hidden lp:h-8 lp:w-8" />
     </template>
 
-    <!-- Centre nav (desktop) -->
-    <template #default>
-      <nav class="lp:hidden lp:lg:flex lp:items-center lp:gap-6">
-        <a href="#features" class="lp:text-sm lp:text-gray-600 dark:lp:text-gray-300 lp:hover:text-cyan-400 lp:transition-colors">
-          {{ copy.nav.features }}
-        </a>
-        <a href="#how-it-works" class="lp:text-sm lp:text-gray-600 dark:lp:text-gray-300 lp:hover:text-cyan-400 lp:transition-colors">
-          {{ copy.nav.howItWorks }}
-        </a>
-        <a href="#open-source" class="lp:text-sm lp:text-gray-600 dark:lp:text-gray-300 lp:hover:text-cyan-400 lp:transition-colors">
-          {{ copy.nav.openSource }}
-        </a>
-      </nav>
-    </template>
-
     <!-- Right slot -->
     <template #right>
       <div class="lp:flex lp:items-center lp:gap-2">
         <!-- Language toggle -->
-        <div class="lp:flex lp:rounded-lg lp:border lp:border-gray-200 dark:lp:border-gray-700 lp:overflow-hidden">
+        <div class="lp:flex lp:rounded-lg lp:border lp:border-gray-200 lp:dark:border-gray-700 lp:overflow-hidden">
           <UButton
             :variant="lang === 'en' ? 'solid' : 'ghost'"
             color="primary"
@@ -452,6 +433,7 @@ function toggleDark() {
           variant="outline"
           size="sm"
           icon="i-lucide-log-in"
+          class="lp:cursor-pointer"
           @click="onLoginClick"
         >
           {{ me?.ok ? 'Dashboard' : 'Login' }}
@@ -472,7 +454,7 @@ function toggleDark() {
       </div>
     </template>
 
-    <!-- Explicit hamburger toggle (mobile only) -->
+    <!-- Explicit hamburger toggle (all screen sizes) -->
     <template #toggle="{ open, toggle: toggleMenu }">
       <UButton
         :icon="open ? 'i-lucide-x' : 'i-lucide-menu'"
@@ -485,60 +467,60 @@ function toggleDark() {
       />
     </template>
 
-    <!-- Mobile hamburger panel -->
+    <!-- Hamburger panel — UHeader hides it at lg+ by default; re-enabled via :ui above -->
     <template #body>
       <nav class="lp:flex lp:flex-col lp:gap-1 lp:p-4">
         <!-- Navigation -->
-        <p class="lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:text-gray-400 dark:lp:text-gray-500 lp:px-3 lp:pb-2 lp:pt-1">
+        <p class="lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:text-gray-400 lp:dark:text-gray-500 lp:px-3 lp:pb-2 lp:pt-1">
           Navigation
         </p>
         <NuxtLink to="/"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-home" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
           Home
         </NuxtLink>
         <NuxtLink to="/dashboard"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-layout-dashboard" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
           Dashboard
         </NuxtLink>
 
         <!-- Project Docs -->
-        <p class="lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:text-gray-400 dark:lp:text-gray-500 lp:px-3 lp:pb-2 lp:pt-3">
+        <p class="lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:text-gray-400 lp:dark:text-gray-500 lp:px-3 lp:pb-2 lp:pt-3">
           Project Docs
         </p>
         <a href="https://github.com/russs95/airbuddy_v2" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-info" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
           About the Project
         </a>
         <a href="https://github.com/russs95/airbuddy_v2/wiki/components" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-package" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
           What You Need
         </a>
         <a href="https://github.com/russs95/airbuddy_v2/wiki/AirBuddy-First%E2%80%90Time-Setup-Guide" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-book-open" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
           First Time Setup
         </a>
         <a href="https://github.com/russs95/airbuddy_v2/wiki/Pico-Wiring" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-cable" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
           Pico Wiring Guide
         </a>
         <a href="https://github.com/russs95/airbuddy_v2/wiki/AirBuddy-First%E2%80%90Time-Setup-Guide#esp32-wiring-guide" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-circuit-board" class="lp:w-4 lp:h-4 lp:text-orange-400 lp:flex-shrink-0" />
           ESP32 Wiring Guide
         </a>
         <a href="https://air2.earthen.io/example" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-activity" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
           AirBuddy Live Example
         </a>
         <a href="https://github.com/russs95/airbuddy_v2/wiki/air.Earthen.io-API" target="_blank"
-          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 dark:lp:text-gray-200 lp:hover:bg-gray-100 dark:lp:hover:bg-gray-800 lp:transition-colors">
+          class="lp:flex lp:items-center lp:gap-3 lp:px-3 lp:py-2.5 lp:rounded-lg lp:text-sm lp:text-gray-700 lp:dark:text-gray-200 lp:hover:bg-gray-100 lp:dark:hover:bg-gray-800 lp:transition-colors">
           <UIcon name="i-lucide-server" class="lp:w-4 lp:h-4 lp:text-cyan-400 lp:flex-shrink-0" />
           API GitHub Repo
         </a>
@@ -560,7 +542,7 @@ function toggleDark() {
 
     <!-- Hero content -->
     <div class="lp:relative lp:z-10 lp:text-center lp:max-w-4xl lp:mx-auto lp:px-6">
-      <p class="lp-hero-eyebrow lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:mb-6 lp:text-cyan-500 dark:lp:text-cyan-400">
+      <p class="lp-hero-eyebrow lp:text-xs lp:font-semibold lp:uppercase lp:tracking-widest lp:mb-6 lp:text-cyan-500 lp:dark:text-cyan-400">
         {{ copy.hero.headline }}
       </p>
       <h1 class="lp-hero-title lp:font-bold lp:mb-8 lp:text-gray-900">
@@ -604,7 +586,7 @@ function toggleDark() {
           {{ value }}
         </span>
       </div>
-      <p class="lp-hero-desc lp:mt-5 lp:text-sm lp:text-gray-500 dark:lp:text-gray-400">
+      <p class="lp-hero-desc lp:mt-5 lp:text-sm lp:text-gray-500 lp:dark:text-gray-400">
         {{ copy.hero.valuePara }}
       </p>
     </div>
@@ -645,13 +627,13 @@ function toggleDark() {
     <div class="lp:grid lp:md:grid-cols-3 lp:gap-8 lp:mt-8">
       <!-- Step 01 — Build the device -->
       <div class="lp:relative lp:flex lp:flex-col lp:gap-4 lp:p-6 lp:rounded-2xl lp-step-card">
-        <span class="lp:text-4xl lp:font-black lp:text-orange-200 dark:lp:text-orange-900 lp:leading-none lp:select-none">
+        <span class="lp:text-4xl lp:font-black lp:text-orange-200 lp:dark:text-orange-900 lp:leading-none lp:select-none">
           {{ copy.howItWorks.steps[0].number }}
         </span>
-        <h3 class="lp:text-lg lp:font-semibold lp:text-gray-900 dark:lp:text-white">
+        <h3 class="lp:text-lg lp:font-semibold lp:text-gray-900 lp:dark:text-white">
           {{ copy.howItWorks.steps[0].title }}
         </h3>
-        <p class="lp:text-sm lp:text-gray-600 dark:lp:text-gray-400 lp:leading-relaxed lp:flex-1">
+        <p class="lp:text-sm lp:text-gray-600 lp:dark:text-gray-400 lp:leading-relaxed lp:flex-1">
           {{ copy.howItWorks.steps[0].description }}
         </p>
         <UButton
@@ -669,13 +651,13 @@ function toggleDark() {
 
       <!-- Step 02 — Register & connect -->
       <div class="lp:relative lp:flex lp:flex-col lp:gap-4 lp:p-6 lp:rounded-2xl lp-step-card">
-        <span class="lp:text-4xl lp:font-black lp:text-orange-200 dark:lp:text-orange-900 lp:leading-none lp:select-none">
+        <span class="lp:text-4xl lp:font-black lp:text-orange-200 lp:dark:text-orange-900 lp:leading-none lp:select-none">
           {{ copy.howItWorks.steps[1].number }}
         </span>
-        <h3 class="lp:text-lg lp:font-semibold lp:text-gray-900 dark:lp:text-white">
+        <h3 class="lp:text-lg lp:font-semibold lp:text-gray-900 lp:dark:text-white">
           {{ copy.howItWorks.steps[1].title }}
         </h3>
-        <p class="lp:text-sm lp:text-gray-600 dark:lp:text-gray-400 lp:leading-relaxed lp:flex-1">
+        <p class="lp:text-sm lp:text-gray-600 lp:dark:text-gray-400 lp:leading-relaxed lp:flex-1">
           {{ copy.howItWorks.steps[1].description }}
         </p>
         <UButton
@@ -693,13 +675,13 @@ function toggleDark() {
 
       <!-- Step 03 — Read & share -->
       <div class="lp:relative lp:flex lp:flex-col lp:gap-4 lp:p-6 lp:rounded-2xl lp-step-card">
-        <span class="lp:text-4xl lp:font-black lp:text-orange-200 dark:lp:text-orange-900 lp:leading-none lp:select-none">
+        <span class="lp:text-4xl lp:font-black lp:text-orange-200 lp:dark:text-orange-900 lp:leading-none lp:select-none">
           {{ copy.howItWorks.steps[2].number }}
         </span>
-        <h3 class="lp:text-lg lp:font-semibold lp:text-gray-900 dark:lp:text-white">
+        <h3 class="lp:text-lg lp:font-semibold lp:text-gray-900 lp:dark:text-white">
           {{ copy.howItWorks.steps[2].title }}
         </h3>
-        <p class="lp:text-sm lp:text-gray-600 dark:lp:text-gray-400 lp:leading-relaxed lp:flex-1">
+        <p class="lp:text-sm lp:text-gray-600 lp:dark:text-gray-400 lp:leading-relaxed lp:flex-1">
           {{ copy.howItWorks.steps[2].description }}
         </p>
         <UButton
@@ -777,19 +759,19 @@ function toggleDark() {
     icon="i-lucide-bar-chart-2"
     orientation="horizontal"
   >
-    <div class="lp:w-full lp:rounded-2xl lp:border lp:border-gray-200 dark:lp:border-gray-700 lp:bg-gray-50 dark:lp:bg-gray-900 lp:aspect-video lp:flex lp:items-center lp:justify-center lp:overflow-hidden">
+    <div class="lp:w-full lp:rounded-2xl lp:border lp:border-gray-200 lp:dark:border-gray-700 lp:bg-gray-50 lp:dark:bg-gray-900 lp:aspect-video lp:flex lp:items-center lp:justify-center lp:overflow-hidden">
       <div class="lp:text-center lp:p-8">
-        <UIcon name="i-lucide-monitor" class="lp:w-16 lp:h-16 lp:text-orange-300 dark:lp:text-orange-700 lp:mx-auto lp:mb-4" />
-        <p class="lp:text-sm lp:text-gray-400 dark:lp:text-gray-500">Dashboard screenshot coming soon</p>
+        <UIcon name="i-lucide-monitor" class="lp:w-16 lp:h-16 lp:text-orange-300 lp:dark:text-orange-700 lp:mx-auto lp:mb-4" />
+        <p class="lp:text-sm lp:text-gray-400 lp:dark:text-gray-500">Dashboard screenshot coming soon</p>
         <UButton to="/dashboard" variant="outline" color="primary" size="sm" class="lp:mt-4" icon="i-lucide-external-link">
           Open Live Dashboard
         </UButton>
       </div>
     </div>
     <template #description>
-      <p class="lp:text-base lp:text-gray-600 dark:lp:text-gray-300">{{ copy.dashboard.description }}</p>
+      <p class="lp:text-base lp:text-gray-600 lp:dark:text-gray-300">{{ copy.dashboard.description }}</p>
       <ul class="lp:mt-4 lp:space-y-2">
-        <li v-for="bullet in copy.dashboard.bullets" :key="bullet" class="lp:flex lp:items-start lp:gap-2 lp:text-sm lp:text-gray-600 dark:lp:text-gray-300">
+        <li v-for="bullet in copy.dashboard.bullets" :key="bullet" class="lp:flex lp:items-start lp:gap-2 lp:text-sm lp:text-gray-600 lp:dark:text-gray-300">
           <UIcon name="i-lucide-check-circle-2" class="lp:w-4 lp:h-4 lp:mt-0.5 lp:flex-shrink-0 lp:text-cyan-400" />
           {{ bullet }}
         </li>
@@ -810,8 +792,8 @@ function toggleDark() {
 
   <UPageSection :headline="copy.vision.headline" :title="copy.vision.title" icon="i-lucide-heart-handshake">
     <div class="lp:max-w-3xl lp:mx-auto lp:text-center lp:space-y-4">
-      <p class="lp:text-base lp:leading-relaxed lp:text-gray-600 dark:lp:text-gray-300">{{ copy.vision.description }}</p>
-      <p class="lp:text-base lp:font-medium lp:text-cyan-500 dark:lp:text-cyan-400">{{ copy.vision.closing }}</p>
+      <p class="lp:text-base lp:leading-relaxed lp:text-gray-600 lp:dark:text-gray-300">{{ copy.vision.description }}</p>
+      <p class="lp:text-base lp:font-medium lp:text-cyan-500 lp:dark:text-cyan-400">{{ copy.vision.closing }}</p>
     </div>
   </UPageSection>
 
@@ -833,7 +815,7 @@ function toggleDark() {
       <div class="lp:flex lp:items-center lp:gap-3">
         <img v-if="isDark" src="/svgs/airbuddy-logo-dark.svg" alt="AirBuddy" class="lp:h-6 lp:w-auto" />
         <img v-else src="/svgs/airbuddy-logo-light.svg" alt="AirBuddy" class="lp:h-6 lp:w-auto" />
-        <span class="lp:text-sm lp:text-gray-500 dark:lp:text-gray-400">
+        <span class="lp:text-sm lp:text-gray-500 lp:dark:text-gray-400">
           {{ copy.footer.tagline }}
         </span>
       </div>
@@ -846,7 +828,7 @@ function toggleDark() {
           :key="link.label"
           :to="link.to"
           :target="link.target"
-          class="lp:text-sm lp:text-gray-500 dark:lp:text-gray-400 lp:hover:text-cyan-400 lp:transition-colors"
+          class="lp:text-sm lp:text-gray-500 lp:dark:text-gray-400 lp:hover:text-cyan-400 lp:transition-colors"
         >
           {{ link.label }}
         </NuxtLink>
@@ -854,9 +836,17 @@ function toggleDark() {
     </template>
 
     <template #right>
-      <span class="lp:text-xs lp:text-gray-400 dark:lp:text-gray-500">
-        {{ copy.footer.legal }}
-      </span>
+      <div class="lp:text-xs lp:text-gray-400 lp:dark:text-gray-500 lp:text-center lp:lg:text-right">
+        <p>{{ copy.footer.legal }}</p>
+        <p>
+          {{ copy.footer.hosting.before }}<a
+            href="https://www.dewaweb.com"
+            target="_blank"
+            rel="noopener"
+            class="lp:underline lp:hover:text-cyan-400 lp:transition-colors"
+          >DewaWeb</a>{{ copy.footer.hosting.after }}
+        </p>
+      </div>
     </template>
   </UFooter>
 </div>
@@ -874,6 +864,11 @@ function toggleDark() {
     width: 25vw !important;
     min-width: 260px !important;
     max-width: 480px !important;
+  }
+  /* The page header stays visible beside the sidebar, so don't repeat its
+     buttons here — they overlap the logo at this width */
+  .ab-header-panel [data-slot="right"] {
+    display: none !important;
   }
 }
 
